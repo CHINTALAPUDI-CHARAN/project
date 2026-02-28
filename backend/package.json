@@ -1,0 +1,22 @@
+{
+  "name": "trackcore-backend",
+  "version": "1.0.0",
+  "private": true,
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node -e \"require('dotenv').config(); require('./db/init').init();\" && node index.js",
+    "init-db": "node -e \"require('dotenv').config(); require('./db/init').init();\"",
+    "seed": "node scripts/seed.js",
+    "db-path": "node -e \"require('dotenv').config();const p=require('path');const d=process.env.DB_PATH||p.join(__dirname,'trackcore.db');console.log('Database:',d);\""
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^11.6.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^1.4.5-lts.1"
+  }
+}
